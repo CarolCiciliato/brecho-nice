@@ -62,11 +62,13 @@
                 </div>
 
                 <!-- Navigation Filters -->
-                <nav class="hidden md:flex space-x-1 lg:space-x-4">
-                    <button onclick="setCategory('')" class="px-4 py-2 text-sm font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Todos os Produtos</button>
-                    <button onclick="setCategory('Roupas')" class="px-4 py-2 text-sm font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Roupas</button>
-                    <button onclick="setCategory('Acessórios')" class="px-4 py-2 text-sm font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Acessórios</button>
-                    <button onclick="setCategory('Calçados')" class="px-4 py-2 text-sm font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Calçados</button>
+                <nav class="hidden lg:flex space-x-1">
+                    <button onclick="setAudience('')" class="px-2 py-2 text-xs font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Todos</button>
+                    <button onclick="setAudience('Mulher')" class="px-2 py-2 text-xs font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Mulher</button>
+                    <button onclick="setAudience('Homem')" class="px-2 py-2 text-xs font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Homem</button>
+                    <button onclick="setAudience('Criança')" class="px-2 py-2 text-xs font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Criança</button>
+                    <button onclick="setAudience('Unissex')" class="px-2 py-2 text-xs font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Unissex</button>
+                    <button onclick="setAudience('Sem categoria')" class="px-2 py-2 text-xs font-bold text-slate-700 hover:text-niceBlue-500 hover:bg-niceBlue-50 rounded-full transition">Sem categoria</button>
                 </nav>
 
                 <!-- Actions: Cart & Admin -->
@@ -95,7 +97,7 @@
                 <div class="flex flex-col sm:flex-row items-center gap-6">
                     <img src="images/foto%20da%20nice.jpg" alt="Foto da Nice" class="w-44 h-52 sm:w-52 sm:h-60 object-cover rounded-xl border border-white/30 shadow-xl">
                     <p class="min-w-0 flex-1 text-center font-logo text-2xl sm:text-3xl font-bold leading-snug text-white">
-                        Roupas à partir de <span class="block text-3xl sm:text-4xl text-niceBlue-100">5 reais</span>
+                        Roupas à partir de <span class="block text-3xl sm:text-4xl text-niceBlue-100">3 reais</span>
                     </p>
                 </div>
                 <a href="https://wa.me/5511997464313?text=Ola%2C%20quero%20fazer%20um%20pedido" target="_blank" rel="noopener noreferrer" aria-label="Fazer pedido pelo WhatsApp no número (11) 99746-4313" class="inline-flex max-w-full items-center gap-4 bg-white text-niceBlue-logo px-5 py-3 rounded-xl shadow-lg transition hover:bg-niceBlue-50 focus:outline-none focus:ring-4 focus:ring-white/30">
@@ -105,9 +107,11 @@
                         <span class="block text-xl sm:text-2xl font-extrabold">(11) 99746-4313</span>
                     </span>
                 </a>
+                <p class="mt-3 flex items-center gap-2 text-xs font-bold text-white">
+                    <i class="fa-solid fa-location-dot text-niceBlue-100"></i> Rua Saint Gall, 213 Lauzane Paulista
+                </p>
                 <div class="pt-2 flex flex-wrap gap-4 text-xs font-bold">
                     <span class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-niceBlue-100"></i> Moda Feminina, Masculina e Infantil</span>
-                    <span class="flex items-center gap-2 bg-white/10 px-3 py-2 rounded-lg backdrop-blur-sm border border-white/20"><i class="fa-solid fa-check text-niceBlue-100"></i> Atualização Diária de Peças</span>
                 </div>
             </div>
 
@@ -140,7 +144,30 @@
                 <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-slate-400 text-sm"></i>
             </div>
 
-            <div class="flex items-center gap-3 w-full md:w-auto justify-end">
+            <div class="flex flex-wrap items-center gap-3 w-full md:w-auto justify-end">
+                <select id="type-filter" onchange="renderProducts()" aria-label="Filtrar por tipo de peça" class="px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-niceBlue-500">
+                    <option value="">Todos os Tipos</option>
+                    <option value="Blusa">Blusa / Blusinha</option>
+                    <option>Camiseta</option>
+                    <option>Calça</option>
+                    <option>Shorts</option>
+                    <option>Saia</option>
+                    <option>Vestido</option>
+                    <option>Jaqueta/Casaco</option>
+                    <option>Acessório</option>
+                    <option>Calçado</option>
+                    <option>Outros</option>
+                </select>
+
+                <select id="audience-filter" onchange="renderProducts()" aria-label="Filtrar por público" class="px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-niceBlue-500">
+                    <option value="">Todos os Públicos</option>
+                    <option>Homem</option>
+                    <option>Mulher</option>
+                    <option>Criança</option>
+                    <option>Unissex</option>
+                    <option>Sem categoria</option>
+                </select>
+
                 <select id="size-filter" onchange="renderProducts()" class="px-3.5 py-2.5 border border-slate-300 rounded-xl text-sm bg-white font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-niceBlue-500">
                     <option value="">Todos os Tamanhos</option>
                     <option value="PP">PP</option>
@@ -301,20 +328,29 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Categoria</label>
-                                <select id="prod-category" required class="w-full p-2.5 border rounded-lg text-sm outline-none focus:border-niceBlue-500 bg-white">
-                                    <option value="Roupas">Roupas</option>
-                                    <option value="Acessórios">Acessórios</option>
-                                    <option value="Calçados">Calçados</option>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Tipo de peça</label>
+                                <select id="prod-type" required class="w-full p-2.5 border rounded-lg text-sm outline-none focus:border-niceBlue-500 bg-white">
+                                    <option value="Blusa">Blusa / Blusinha</option>
+                                    <option>Camiseta</option>
+                                    <option>Calça</option>
+                                    <option>Shorts</option>
+                                    <option>Saia</option>
+                                    <option>Vestido</option>
+                                    <option>Jaqueta/Casaco</option>
+                                    <option>Acessório</option>
+                                    <option>Calçado</option>
+                                    <option>Outros</option>
                                 </select>
                             </div>
 
                             <div>
-                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Subcategoria (Segmento)</label>
-                                <select id="prod-subcategory" required class="w-full p-2.5 border rounded-lg text-sm outline-none focus:border-niceBlue-500 bg-white">
-                                    <option value="Mulheres">Mulheres</option>
-                                    <option value="Homens">Homens</option>
-                                    <option value="Crianças">Crianças</option>
+                                <label class="block text-xs font-bold text-slate-600 uppercase mb-1">Público / Segmento</label>
+                                <select id="prod-audience" required class="w-full p-2.5 border rounded-lg text-sm outline-none focus:border-niceBlue-500 bg-white">
+                                    <option>Homem</option>
+                                    <option>Mulher</option>
+                                    <option>Criança</option>
+                                    <option>Unissex</option>
+                                    <option>Sem categoria</option>
                                 </select>
                             </div>
 
@@ -334,6 +370,44 @@
                                 <button type="submit" class="w-full bg-niceBlue-logo text-white py-3 rounded-lg font-bold hover:bg-niceBlue-700 transition shadow-md">Salvar Produto no SQLite</button>
                             </div>
                         </form>
+                    </div>
+
+                    <!-- Tabela de Produtos -->
+                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
+                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+                            <span class="font-bold text-niceBlue-logo text-sm">Produtos no SQLite</span>
+                            <div class="flex flex-wrap gap-2">
+                                <input type="search" id="admin-product-search" oninput="renderAdminTable()" placeholder="Buscar código, nome, acessório..."
+                                       class="w-full sm:w-64 p-2 border rounded-lg text-sm outline-none focus:border-niceBlue-500">
+                                <select id="admin-type-filter" onchange="renderAdminTable()" aria-label="Filtrar produtos por tipo" class="p-2 border rounded-lg text-sm outline-none focus:border-niceBlue-500 bg-white">
+                                    <option value="">Todos os tipos</option>
+                                    <option value="Blusa">Blusa / Blusinha</option><option>Camiseta</option><option>Calça</option><option>Shorts</option>
+                                    <option>Saia</option><option>Vestido</option><option>Jaqueta/Casaco</option><option>Acessório</option>
+                                    <option>Calçado</option><option>Outros</option>
+                                </select>
+                                <select id="admin-audience-filter" onchange="renderAdminTable()" aria-label="Filtrar produtos por público" class="p-2 border rounded-lg text-sm outline-none focus:border-niceBlue-500 bg-white">
+                                    <option value="">Todos os públicos</option>
+                                    <option>Homem</option><option>Mulher</option><option>Criança</option><option>Unissex</option><option>Sem categoria</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="overflow-x-auto">
+                            <table class="w-full text-left text-sm">
+                                <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
+                                    <tr>
+                                        <th class="p-3">Código</th>
+                                        <th class="p-3">Ações</th>
+                                        <th class="p-3">Foto</th>
+                                        <th class="p-3">Nome</th>
+                                        <th class="p-3">Tipo / Público</th>
+                                        <th class="p-3">Tamanho</th>
+                                        <th class="p-3">Preço</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="admin-products-table" class="divide-y divide-slate-200">
+                                </tbody>
+                            </table>
+                        </div>
                     </div>
 
                     <!-- Alterar Senha -->
@@ -358,32 +432,6 @@
                                 <button type="submit" class="bg-niceBlue-logo text-white px-6 py-2 rounded-lg font-bold text-sm hover:bg-niceBlue-700 transition shadow">Atualizar Senha</button>
                             </div>
                         </form>
-                    </div>
-
-                    <!-- Tabela de Produtos -->
-                    <div class="bg-white rounded-xl border border-slate-200 overflow-hidden shadow-sm">
-                        <div class="p-4 bg-slate-50 border-b border-slate-200 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
-                            <span class="font-bold text-niceBlue-logo text-sm">Produtos no SQLite</span>
-                            <input type="search" id="admin-product-search" oninput="renderAdminTable()" placeholder="Buscar por código ou nome..."
-                                   class="w-full sm:w-72 p-2 border rounded-lg text-sm outline-none focus:border-niceBlue-500">
-                        </div>
-                        <div class="overflow-x-auto">
-                            <table class="w-full text-left text-sm">
-                                <thead class="bg-slate-100 text-slate-600 uppercase text-xs">
-                                    <tr>
-                                        <th class="p-3">Código</th>
-                                        <th class="p-3">Foto</th>
-                                        <th class="p-3">Nome</th>
-                                        <th class="p-3">Categoria</th>
-                                        <th class="p-3">Tamanho</th>
-                                        <th class="p-3">Preço</th>
-                                        <th class="p-3 text-right">Ações</th>
-                                    </tr>
-                                </thead>
-                                <tbody id="admin-products-table" class="divide-y divide-slate-200">
-                                </tbody>
-                            </table>
-                        </div>
                     </div>
 
                 </div>
@@ -434,8 +482,6 @@
     <script>
         let products = [];
         let cart = JSON.parse(localStorage.getItem('nice_cart')) || [];
-        let activeCategory = '';
-        let activeSubcategory = '';
         let isAdminLoggedIn = false;
 
         document.addEventListener('DOMContentLoaded', () => {
@@ -481,18 +527,23 @@
         function renderProducts() {
             const grid = document.getElementById('products-grid');
             const emptyState = document.getElementById('empty-state');
-            const search = document.getElementById('search-input').value.toLowerCase();
+            const search = document.getElementById('search-input').value.trim().toLocaleLowerCase('pt-BR');
+            const typeFilter = document.getElementById('type-filter').value;
+            const audienceFilter = document.getElementById('audience-filter').value;
             const sizeFilter = document.getElementById('size-filter').value;
             const sortFilter = document.getElementById('sort-filter').value;
 
             let filtered = products.filter(p => {
-                const matchesCategory = !activeCategory || p.category === activeCategory;
-                const matchesSubcategory = !activeSubcategory || p.subcategory === activeSubcategory;
-                const matchesSearch = p.title.toLowerCase().includes(search) ||
+                const garmentType = getGarmentType(p);
+                const audience = getProductAudience(p);
+                const searchable = `${p.title} ${formatProductCode(p.id)} ${p.id} ${garmentType} ${audience}`.toLocaleLowerCase('pt-BR');
+                const matchesSearch = searchable.includes(search) ||
                     formatProductCode(p.id).toLowerCase().includes(search) ||
                     String(p.id).includes(search);
+                const matchesType = !typeFilter || garmentType === typeFilter;
+                const matchesAudience = !audienceFilter || audience === audienceFilter;
                 const matchesSize = !sizeFilter || p.size === sizeFilter;
-                return matchesCategory && matchesSubcategory && matchesSearch && matchesSize;
+                return matchesSearch && matchesType && matchesAudience && matchesSize;
             });
 
             if (sortFilter === 'price-asc') filtered.sort((a, b) => a.price - b.price);
@@ -518,7 +569,7 @@
                             </span>
                         </div>
                         <div class="p-5 flex flex-col flex-grow">
-                            <div class="text-xs text-niceBlue-500 font-bold mb-1 uppercase tracking-wider">${product.category} &bull; ${product.subcategory}</div>
+                            <div class="text-xs text-niceBlue-500 font-bold mb-1 uppercase tracking-wider">${getGarmentType(product)} &bull; ${getProductAudience(product)}</div>
                             <h3 class="font-serif font-bold text-slate-800 text-lg mb-3 line-clamp-2">${product.title}</h3>
                             <div class="mt-auto flex items-center justify-between pt-2 border-t border-slate-100">
                                 <div>
@@ -538,15 +589,43 @@
             updateFilterBadge();
         }
 
-        function setCategory(cat) { activeCategory = cat; renderProducts(); }
-        function setSubcategory(subcat) { activeSubcategory = subcat; renderProducts(); }
+        function setAudience(audience) {
+            document.getElementById('audience-filter').value = audience;
+            renderProducts();
+        }
+        function normalizeAudienceLabel(value) {
+            const normalized = String(value || '').trim().toLocaleLowerCase('pt-BR');
+            if (['unix', 'unissex'].includes(normalized)) return 'Unissex';
+            if (['homem', 'homens'].includes(normalized)) return 'Homem';
+            if (['mulher', 'mulheres'].includes(normalized)) return 'Mulher';
+            if (['criança', 'crianças', 'crianca', 'criancas'].includes(normalized)) return 'Criança';
+            return 'Sem categoria';
+        }
+        function getProductAudience(product) {
+            return normalizeAudienceLabel(product.audience || product.subcategory);
+        }
+        function getGarmentType(product) {
+            if (product.garment_type || product.type) return product.garment_type || product.type;
+            if (['Acessórios', 'Acessorios'].includes(product.category)) return 'Acessório';
+            if (['Calçados', 'Calcados'].includes(product.category)) return 'Calçado';
+            const title = String(product.title || '').toLocaleLowerCase('pt-BR');
+            if (title.includes('jaqueta') || title.includes('casaco')) return 'Jaqueta/Casaco';
+            if (title.includes('camiseta')) return 'Camiseta';
+            if (title.includes('blusa') || title.includes('camisa')) return 'Blusa';
+            if (title.includes('calça') || title.includes('calca')) return 'Calça';
+            if (title.includes('short')) return 'Shorts';
+            if (title.includes('saia')) return 'Saia';
+            if (title.includes('vestido')) return 'Vestido';
+            return 'Outros';
+        }
         function formatProductCode(id) { return `BN-${String(id).padStart(5, '0')}`; }
 
         function resetFilters() {
-            activeCategory = '';
-            activeSubcategory = '';
             document.getElementById('search-input').value = '';
+            document.getElementById('type-filter').value = '';
+            document.getElementById('audience-filter').value = '';
             document.getElementById('size-filter').value = '';
+            document.getElementById('sort-filter').value = 'newest';
             renderProducts();
         }
 
@@ -554,8 +633,10 @@
             const badge = document.getElementById('filter-badge');
             const status = document.getElementById('filter-status');
             let parts = [];
-            if (activeCategory) parts.push(activeCategory);
-            if (activeSubcategory) parts.push(activeSubcategory);
+            if (document.getElementById('type-filter').value) parts.push(document.getElementById('type-filter').value);
+            if (document.getElementById('audience-filter').value) parts.push(document.getElementById('audience-filter').value);
+            if (document.getElementById('size-filter').value) parts.push('Tam.: ' + document.getElementById('size-filter').value);
+            if (document.getElementById('search-input').value.trim()) parts.push('Busca: ' + document.getElementById('search-input').value.trim());
             if (parts.length > 0) {
                 badge.textContent = parts.join(' > ');
                 status.classList.remove('hidden');
@@ -643,8 +724,8 @@
             formData.append('title', document.getElementById('prod-title').value);
             formData.append('price', document.getElementById('prod-price').value);
             formData.append('size', document.getElementById('prod-size').value);
-            formData.append('category', document.getElementById('prod-category').value);
-            formData.append('subcategory', document.getElementById('prod-subcategory').value);
+            formData.append('garmentType', document.getElementById('prod-type').value);
+            formData.append('audience', document.getElementById('prod-audience').value);
             formData.append('imageUrl', document.getElementById('prod-image-url').value);
 
             const galleryFile = document.getElementById('prod-image-file').files[0];
@@ -678,8 +759,8 @@
             document.getElementById('prod-title').value = prod.title;
             document.getElementById('prod-price').value = prod.price;
             document.getElementById('prod-size').value = prod.size;
-            document.getElementById('prod-category').value = prod.category;
-            document.getElementById('prod-subcategory').value = prod.subcategory;
+            document.getElementById('prod-type').value = getGarmentType(prod);
+            document.getElementById('prod-audience').value = getProductAudience(prod);
             document.getElementById('prod-image-url').value = prod.image;
             document.getElementById('form-title').textContent = 'Editar Produto ' + formatProductCode(prod.id);
         }
@@ -698,26 +779,34 @@
         function renderAdminTable() {
             const tbody = document.getElementById('admin-products-table');
             const search = document.getElementById('admin-product-search').value.trim().toLowerCase();
+            const typeFilter = document.getElementById('admin-type-filter').value;
+            const audienceFilter = document.getElementById('admin-audience-filter').value;
             tbody.innerHTML = '';
             const filteredProducts = products.filter(p =>
-                !search ||
-                formatProductCode(p.id).toLowerCase().includes(search) ||
-                String(p.id).includes(search) ||
-                p.title.toLowerCase().includes(search)
+                (!search ||
+                    formatProductCode(p.id).toLowerCase().includes(search) ||
+                    String(p.id).includes(search) ||
+                    p.title.toLocaleLowerCase('pt-BR').includes(search) ||
+                    getGarmentType(p).toLocaleLowerCase('pt-BR').includes(search) ||
+                    getProductAudience(p).toLocaleLowerCase('pt-BR').includes(search)) &&
+                (!typeFilter || getGarmentType(p) === typeFilter) &&
+                (!audienceFilter || getProductAudience(p) === audienceFilter)
             );
             filteredProducts.forEach(p => {
                 const tr = document.createElement('tr');
                 tr.innerHTML = `
                     <td class="p-3 font-bold text-niceBlue-logo">${formatProductCode(p.id)}</td>
+                    <td class="p-3">
+                        <div class="flex items-center gap-2">
+                            <button onclick="editProduct(${p.id})" aria-label="Editar ${p.title}" title="Editar produto" class="text-niceBlue-500 hover:text-niceBlue-900"><i class="fa-solid fa-pen-to-square"></i></button>
+                            <button onclick="deleteProduct(${p.id})" aria-label="Excluir ${p.title}" title="Excluir produto" class="text-red-600 hover:text-red-800"><i class="fa-solid fa-trash"></i></button>
+                        </div>
+                    </td>
                     <td class="p-3"><img src="${p.image}" class="w-10 h-10 object-contain rounded-lg bg-slate-100"></td>
                     <td class="p-3 font-semibold text-slate-800">${p.title}</td>
-                    <td class="p-3 text-xs text-slate-500">${p.category} / ${p.subcategory}</td>
+                    <td class="p-3 text-xs text-slate-500">${getGarmentType(p)} / ${getProductAudience(p)}</td>
                     <td class="p-3 font-bold">${p.size}</td>
                     <td class="p-3 font-bold text-niceBlue-logo">R$ ${p.price.toFixed(2)}</td>
-                    <td class="p-3 text-right space-x-2">
-                        <button onclick="editProduct(${p.id})" class="text-niceBlue-500 hover:text-niceBlue-900"><i class="fa-solid fa-pen-to-square"></i></button>
-                        <button onclick="deleteProduct(${p.id})" class="text-red-600 hover:text-red-800"><i class="fa-solid fa-trash"></i></button>
-                    </td>
                 `;
                 tbody.appendChild(tr);
             });

@@ -33,6 +33,12 @@ brecho_nice_pronto/
 5. **Acesse no seu navegador**:
    Abra `http://localhost:3000`
 
+## Categorias e migração do banco
+
+O cadastro permite classificar cada produto por tipo de peça e público. Ao iniciar com `node app.js`, colunas ausentes são adicionadas à tabela existente e os produtos antigos são classificados a partir da categoria, do nome e do segmento já salvos; os demais dados dos produtos são preservados.
+
+Para verificar a aplicação, filtre a vitrine combinando tipo, público, tamanho e busca; no Painel Adm, teste busca e filtros de tipo/público, cadastro e edição. Também confirme que upload ou URL de imagem, carrinho e pedido pelo WhatsApp continuam funcionando.
+
 ## 📸 Como adicionar suas imagens
 As imagens do Brechó Nice ficam na pasta `public/images/`:
 - **Foto da Nice:** `foto da nice.jpg`
